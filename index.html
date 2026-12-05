@@ -32,34 +32,46 @@
   <h1>Hello!</h1>
   <p>This is my portfolio site! I made this to show some of my art online.</p>
   <a href="https://github.com">My GitHub</a>
+  <a href="gallery.html">My Gallery</a>
 
-<style>
-  @font-face {
-  font-family: "MyPortfolioFont";
-  src: url("fonts/Myportfoliofont-Regular.ttf") format("truetype");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-  }
+  <style>
+    @font-face {
+      font-family: "MyPortfolioFont";
+      src: url("fonts/Myportfoliofont-Regular.ttf") format("truetype");
+      font-weight: thick;
+      font-style: thick;
+      font-display: swap;
+    }
 
-  :root {
-  --bg: #FEFAF3;
-  --surface: #F6E2E9;
-  --text: #84A282;
-  --muted: #B8CFB3;
-  --accent: #84A282;
-  --border: #F6E2E9;
-  }
+    :root {
+      --bg: #FEFAF3;
+      --surface: #F6E2E9;
+      --text: #84A282;
+      --muted: #B8CFB3;
+      --accent: #84A282;
+      --border: #F6E2E9;
+    }
 
-  .card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1rem;
-  margin-bottom: 1.25rem;
-  }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: "MyPortfolioFont", sans-serif;
+      text-align: center;
+      font-size: 5rem;
+    }
 
-</style>
+    a {
+      color: var(--accent);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 5rem;
+      margin-bottom: 1.25rem;
+    }
+  </style>
 </body>
 
 </html>
