@@ -8,8 +8,8 @@
       @font-face {
         font-family: "MyPortfolioFont";
         src: url("fonts/Myportfoliofont-Regular.ttf") format("truetype");
-        font-weight: normal;
-        font-style: normal;
+        font-weight: thick;
+        font-style: thick;
         font-display: swap;
       }
 
@@ -29,27 +29,36 @@
         background: var(--bg);
         color: var(--text);
         line-height: 1.5;
+        padding: 2rem;
       }
 
       h1 {
-        font-size: 2rem;
+        font-size: 9rem;
         color: var(--accent);
+        font-weight: thick;
+        font-style: thick;
       }
 
       h2 {
-        font-size: 1.25rem;
+        font-size: 5rem;
         color: var(--accent);
       }
 
       .price {
-        font-size: 1rem;
-        font-weight: 700;
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .caption {
+        font-size: 2rem;
         color: var(--accent);
       }
 
       .tags {
-        font-size: 0.9rem;
-        color: var(--muted);
+        font-size: 2rem;
+        color: var(--accent);
+        font-weight: thick;
       }
 
       .card {
@@ -64,18 +73,20 @@
 </head>
 <body>
   <h1>My Art Gallery</h1>
-  <p><a href="index.html">Back to Home</a></p>
+  <p><a href="index.html" style="color: var(--accent); font-size: 2rem;">Back to Home</a></p>
   <div class="card">
     <h2>Cloud</h2>
     <img src="images/Cloudstamp.png" alt="Cloud" width="300">
     <p class="price">Price: $5.00</p>
-    <p class="tags">Tags: carved art, b&amp;w.</p>
+    <p class="caption">This print, carved in Utah, embodies the longstanding whimsical beauty that I get to share with the land and sky each time I visit.</p>
+    <p class="tags">Tags: Linocut.</p>
   </div>
   <div class="card">
-    <h2>Canyonlands</h2>
-    <img src="images/Canyons.png" alt="Canyonlands" width="300">
-    <p class="price">Price: $16.00</p>
-    <p class="tags">Tags: landscape, ink, paper, layered.</p>
+    <h2>Canyonland</h2>
+    <img src="images/Canyons.png" alt="Canyonland" width="300">
+    <p class="price">Price: No Price Set Yet. Bids Will be Considered.</p>
+    <p class="caption">This peice holds the bold reds and inky shadows of the canyon land in it hands.</p>
+    <p class="tags">Tags: Linocut, Ink, Paper Collage.</p>
   </div>
 </body>
 </html>
