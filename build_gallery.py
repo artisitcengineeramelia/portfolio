@@ -1,67 +1,78 @@
 import html
 
 
-
 def format_artwork_data(rawtitle, rawprice, rawtags):
     
-    if rawtitle is not None and rawtitle.strip() != "":
-        cleantitle = rawtitle.strip().title()
+    if rawtitle and str(rawtitle).strip() != "":
+        title = str(rawtitle).strip().title()
+    
     else:
-        cleantitle = "Untitled"
+        title = "Untitled"
 
-    formattedprice = f"{float(rawprice):.2f}"
+    formattedprice = f"${float(rawprice):.2f}"
+
+    if formattedprice == "$0.00":
+        formattedprice = "No Price Set Yet. Bids Will be Considered."
 
     taglist = []
 
-    if rawtags is not None and rawtags.strip() != "":
-        raw_parts = rawtags.split(",")
-        for part in raw_parts:
-            clean_tag = part.strip().lower()
-            if clean_tag != "":
-                taglist.append(clean_tag)
+    if rawtags and str(rawtags).strip() != "":
+        
+        splittags = str(rawtags).split(",")
+        
+        for tag in splittags:
+            
+            tag = tag.strip().title()
+            
+            if tag != "":
+                taglist.append(tag)
+            
+            else:
+                taglist.append("No Matching Tags Found.")
 
     if len(taglist) == 0:
-        taglist.append("none")
+        taglist.append("No Matching Tags Found.")
 
     return {
-        "title": cleantitle,
+        "title": title,
         "price": formattedprice,
         "tags": taglist,
     }
 
 
-
 def shorten_caption(text, maxwords):
     
     sentences = []
-    textparts = text.split(".")
+    textsegments = str(text).split(".")
 
-    for part in textparts:
+    for sentance in textsegments:
         
-        part = part.strip()
+        sentance = sentance.strip()
         
-        if part != "":
-            sentences.append(part + ".")
+        if sentance != "":
+            sentences.append(sentance + ".")
 
-    while len(" ".join(sentences).split()) > maxwords and len(sentences) > 1:
+    finalcapt = " ".join(sentences).split()
+
+    while len(finalcapt) > maxwords and len(sentences) > 1:
         sentences = sentences[:-1]
 
-    combined = " ".join(sentences)
-    words = combined.split()
+    combinedsent = " ".join(sentences)
+    words = combinedsent.split()
 
     while len(words) > maxwords:
         words = words[:-1]
 
-    result = " ".join(words)
+    finalcapt = " ".join(words)
 
-    if result != "" and not result.endswith((".", "!", "?")):
-        result = result + "."
+    if finalcapt != "":
+        finalcapt = finalcapt.strip(".") + "."
 
-    return result
-
+    return finalcapt
 
 
 def build_gallery_html(artworks):
+    
     htmllines = []
 
     htmllines.append("<!DOCTYPE html>")
@@ -74,8 +85,8 @@ def build_gallery_html(artworks):
       @font-face {
         font-family: "MyPortfolioFont";
         src: url("fonts/Myportfoliofont-Regular.ttf") format("truetype");
-        font-weight: normal;
-        font-style: normal;
+        font-weight: thick;
+        font-style: thick;
         font-display: swap;
       }
 
@@ -95,27 +106,36 @@ def build_gallery_html(artworks):
         background: var(--bg);
         color: var(--text);
         line-height: 1.5;
+        padding: 2rem;
       }
 
       h1 {
-        font-size: 2rem;
+        font-size: 9rem;
         color: var(--accent);
+        font-weight: thick;
+        font-style: thick;
       }
 
       h2 {
-        font-size: 1.25rem;
+        font-size: 5rem;
         color: var(--accent);
       }
 
       .price {
-        font-size: 1rem;
-        font-weight: 700;
+        font-size: 2rem;
+        font-weight: 500;
+        color: var(--accent);
+      }
+
+      .caption {
+        font-size: 2rem;
         color: var(--accent);
       }
 
       .tags {
-        font-size: 0.9rem;
-        color: var(--muted);
+        font-size: 2rem;
+        color: var(--accent);
+        font-weight: thick;
       }
 
       .card {
@@ -130,21 +150,34 @@ def build_gallery_html(artworks):
     htmllines.append("</head>")
     htmllines.append("<body>")
     htmllines.append("  <h1>My Art Gallery</h1>")
-    htmllines.append('  <p><a href="index.html">Back to Home</a></p>')
+    htmllines.append('  <p><a href="index.html" style="color: var(--accent); font-size: 2rem;">Back to Home</a></p>')
 
     for piece in artworks:
+        
         title = html.escape(str(piece["title"]))
         price = html.escape(str(piece["price"]))
         image = html.escape(str(piece["imgfile"]))
 
-        tagstext = ", ".join(str(t) for t in piece.get("tags", []))
-        shorttagscaption = shorten_caption("Tags: " + tagstext + ".", 12)
+        initialcaption = str(piece.get("caption", ""))
+        shortcaption = shorten_caption(initialcaption, 30)                                #I can adjust caption here. Currently 30 words.
+        caption = html.escape(shortcaption)
+
+        tagslst = []
+
+        for tag in piece.get("tags"):
+            tagslst.append(tag)
+
+        tagstext = ", ".join(tagslst)
+
+        shorttagscaption = shorten_caption("Tags: " + tagstext + ".", 12)                           #Also used shorten function here for good measure. Set to 12 tags(which should be plenty)...
         tags = html.escape(shorttagscaption)
 
         htmllines.append('  <div class="card">')
         htmllines.append(f"    <h2>{title}</h2>")
         htmllines.append(f'    <img src="images/{image}" alt="{title}" width="300">')
-        htmllines.append(f'    <p class="price">Price: ${price}</p>')
+        htmllines.append(f'    <p class="price">Price: {price}</p>')
+        if caption != "":
+            htmllines.append(f'    <p class="caption">{caption}</p>')
         htmllines.append(f'    <p class="tags">{tags}</p>')
         htmllines.append("  </div>")
 
@@ -154,40 +187,74 @@ def build_gallery_html(artworks):
     return "\n".join(htmllines)
 
 
-
 if __name__ == "__main__":
-    
-    raw_art = [
-        
-        {
-            "title": "Cloud",
-            "price": 5,
-            "tags": "carved art, B&W ",
-            "imgfile": "Cloudstamp.png",
-        },
-        {
-            "title": "Canyonlands",
-            "price": 16,
-            "tags": "landscape, ink, paper, layered",
-            "imgfile": "Canyons.png",
-        },
-    ]
 
     formattedart = []
+    lines = []
+    filename = "GalleryInfoSheet - Sheet1.csv"
 
-    for raw in raw_art:
-        
-        formattedpiece = format_artwork_data(
-            raw["title"],
-            raw["price"],
-            raw["tags"],
-        )
+    try:
+        with open(filename, "r") as csv:
+            lines = csv.read().splitlines()
+    except FileNotFoundError:
+        print("CSV File Not Found. Make Sure CSV File is in Folder.")
 
-        formattedpiece["imgfile"] = raw["imgfile"]
-        formattedart.append(formattedpiece)
+    if lines:
+        for line in lines[1:]:
 
-    
-    pagecontent = build_gallery_html(formattedart)
+            if line.strip() != "":
 
-    outputfile = open("gallery.html", "w")
-    outputfile.write(pagecontent)
+                cats = []
+                currentcats = []
+
+                inquotes = False
+
+                for char in line:
+                
+                    if char == '"':
+                        inquotes = not inquotes
+                
+                    elif char == "," and not inquotes:
+                        cats.append("".join(currentcats).strip())
+                        currentcats = []
+                
+                    else:
+                        currentcats.append(char)
+
+                cats.append("".join(currentcats).strip())
+
+                if len(cats) > 0:
+                    title = cats[0]
+                else: 
+                    title = ""
+
+                if len(cats) > 1:
+                    price = cats[1]
+                else: 
+                    price = ""
+            
+                if len(cats) > 2:
+                    tags = cats[2]
+                else: 
+                    tags = ""
+
+                if len(cats) > 3:
+                    filename = cats[3]
+                else: 
+                    filename = ""
+
+                if len(cats) > 4:
+                    caption = cats[4]
+                else: 
+                    caption = ""
+
+                formattedpiece = format_artwork_data(title, price, tags)
+                formattedpiece["imgfile"] = filename
+                formattedpiece["caption"] = caption
+
+                formattedart.append(formattedpiece)
+
+    webpagecontent = build_gallery_html(formattedart)
+
+    with open("gallery.html", "w") as outputfile:
+        outputfile.write(webpagecontent)
